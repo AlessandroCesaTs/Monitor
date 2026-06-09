@@ -1,0 +1,2 @@
+- Understand how to make arduino send API messages
+- Understand how to setup REST API service
