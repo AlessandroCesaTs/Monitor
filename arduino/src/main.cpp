@@ -25,11 +25,7 @@ void loop(){
     
     float temperature = computeTemperature(temperatureSensorValue);
 
-    Serial.println("Temperature: ");
     Serial.println(temperature);
-    Serial.println("Light: ");
-    Serial.println(lightSensorValue);
-    Serial.println("");
     
     delay(delayTime);
 }
