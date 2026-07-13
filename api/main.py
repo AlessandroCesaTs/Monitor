@@ -12,7 +12,7 @@ app = FastAPI()
 
 logger = logging.getLogger(__name__)
 
-@app.post("/measurement/")
+@app.post("/")
 async def get_measurement(data: Measurement):
     logger.info('Data received')
     return data

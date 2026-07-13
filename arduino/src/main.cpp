@@ -1,4 +1,18 @@
 #include <Arduino.h>
+#include <ArduinoHttpClient.h>
+#include "WiFiS3.h"
+#include "arduino_secrets.h"
+
+
+char ssid[] = SECRET_SSID;
+char pass[] = SECRET_PASS;
+int status = WL_IDLE_STATUS;
+
+char serverAddress[] = "192.168.178.204";
+int port = 8000;
+
+WiFiClient wifi;
+HttpClient client = HttpClient(wifi, serverAddress, port);
 
 const int delayTime = 5000;
 const int temperatureSensorPin = A0;
@@ -17,6 +31,38 @@ float computeTemperature(int sensorVal){
 
  void setup(){
     Serial.begin(9600);
+
+    Serial.println("Trying to connect to WiFi");
+
+    if (WiFi.status() == WL_NO_MODULE) {
+        Serial.println("Communication with WiFi module failed");
+        while (true);
+    }
+
+    String fv = WiFi.firmwareVersion();
+    if (fv < WIFI_FIRMWARE_LATEST_VERSION) {
+        Serial.println("Please upgrade the firmware");
+    }
+
+    while (status != WL_CONNECTED){
+        Serial.println("Attempting to connect to WPA SSID: ");
+        Serial.println(ssid);
+
+        status = WiFi.begin(ssid, pass);
+
+        delay(10000);
+    }
+
+    Serial.print("Connected to the newtwork");
+    IPAddress ip = WiFi.localIP();
+    Serial.print("IP Address: ");
+    Serial.println(ip);
+
+
+    //printCurrentNet();
+    //printWifiData();
+
+
  }
 
 void loop(){
@@ -26,6 +72,18 @@ void loop(){
     float temperature = computeTemperature(temperatureSensorValue);
 
     Serial.println(temperature);
-    
+    Serial.println("making POST request");
+    String contentType = "application/json";
+    String postData = "{\"sensor_id\": \"1\", \"measurement\":" + String(temperature) + "}";
+    client.post("/", contentType, postData);
+
+    int statusCode = client.responseStatusCode();
+    String response = client.responseBody();
+
+    Serial.print("Status code: ");
+    Serial.println(statusCode);
+    Serial.print("Response: ");
+    Serial.println(response);
+
     delay(delayTime);
 }
