@@ -17,6 +17,9 @@ HttpClient client = HttpClient(wifi, serverAddress, port);
 const int delayTime = 5000;
 const int temperatureSensorPin = A0;
 const int lightSensorPin = A1;
+const int greenPin = 13;
+const int redPin = 12;
+int pinToTurnOn;
 
 const float voltageAt0 = 0.5;
 const float conversionRate = 0.01; //V/C
@@ -57,6 +60,8 @@ float computeTemperature(int sensorVal){
     IPAddress ip = WiFi.localIP();
     Serial.print("IP Address: ");
     Serial.println(ip);
+    pinMode(greenPin, OUTPUT);
+    pinMode(redPin, OUTPUT);
 
 
     //printCurrentNet();
@@ -78,6 +83,12 @@ void loop(){
     client.post("/", contentType, postData);
 
     int statusCode = client.responseStatusCode();
+    if (statusCode == 200){
+        pinToTurnOn = greenPin;
+    } else {
+        pinToTurnOn = redPin;
+    }
+    digitalWrite(pinToTurnOn, HIGH);
     String response = client.responseBody();
 
     Serial.print("Status code: ");
@@ -86,4 +97,5 @@ void loop(){
     Serial.println(response);
 
     delay(delayTime);
+    digitalWrite(pinToTurnOn, LOW);
 }
