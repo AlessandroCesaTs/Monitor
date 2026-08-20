@@ -1,2 +1,3 @@
+- Go on withh docker postgres: https://www.youtube.com/watch?v=Hs9Fh1fr5s8, https://docs.docker.com/build/concepts/dockerfile/, 
 - Understand how to make arduino send API messages
 - Understand how to setup REST API service
