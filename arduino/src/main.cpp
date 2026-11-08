@@ -63,10 +63,6 @@ float computeTemperature(int sensorVal){
     pinMode(redPin, OUTPUT);
 
 
-    //printCurrentNet();
-    //printWifiData();
-
-
  }
 
 void loop(){
