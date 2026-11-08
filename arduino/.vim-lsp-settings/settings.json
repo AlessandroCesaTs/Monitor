@@ -1,0 +1,8 @@
+{
+  "clangd": {
+    "cmd": [
+      "clangd",
+      "--query-driver=/Users/acesa/.platformio/packages/toolchain-gccarmnoneeabi/bin/arm-none-eabi-*"
+    ]
+  }
+}

@@ -1,8 +1,7 @@
 #include <Arduino.h>
 #include <ArduinoHttpClient.h>
-#include "WiFiS3.h"
-#include "arduino_secrets.h"
-
+#include <WiFiS3.h>
+#include <arduino_secrets.h>
 
 char ssid[] = SECRET_SSID;
 char pass[] = SECRET_PASS;
