@@ -1,6 +1,0 @@
-FROM postgres
-
-ENV POSTGRES_PASSWORD=postgres_pass
-
-EXPOSE 5432
-
