@@ -74,7 +74,7 @@ void loop(){
     Serial.println(temperature);
     Serial.println("making POST request");
     String contentType = "application/json";
-    String postData = "{\"sensor_id\": \"1\", \"measurement\":" + String(temperature) + "}";
+    String postData = "{\"sensor_id\": \"1\", \"reading\":" + String(temperature) + "}";
     client.post("/", contentType, postData);
 
     int statusCode = client.responseStatusCode();
