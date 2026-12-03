@@ -1,5 +1,5 @@
 import logging
-from datetime import date
+from datetime import datetime
 from typing import Annotated
 
 from fastapi import FastAPI, Depends
@@ -38,11 +38,11 @@ async def get_reading(conn: Conn, reading: Reading) -> Reading:
 def write_reading(conn: Conn, reading: Reading) -> None:
     id = reading.sensor_id
     measurement = reading.reading
-    time = date.fromtimestamp(reading.timestamp)
-    query = f"""
+    time = datetime.fromtimestamp(reading.timestamp)
+    query = t"""
     INSERT INTO readings (sensorid, reading, time)
     VALUES
-    {id, measurement, time};
+    ({id}, {measurement}, {time})
     """
 
     with conn.cursor() as cur:
