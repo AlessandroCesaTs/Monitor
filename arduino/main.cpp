@@ -1,6 +1,7 @@
 #include <Arduino.h>
 #include <ArduinoHttpClient.h>
 #include <WiFiS3.h>
+#include "RTC.h"
 #include "arduino_secrets.h"
 
 char ssid[] = SECRET_SSID;
@@ -33,6 +34,8 @@ float computeTemperature(int sensorVal){
 
  void setup(){
     Serial.begin(9600);
+    
+    RTC.begin();
 
     Serial.println("Trying to connect to WiFi");
 
@@ -70,11 +73,14 @@ void loop(){
     int lightSensorValue = analogRead(lightSensorPin);
     
     float temperature = computeTemperature(temperatureSensorValue);
+    
+    RTCtime currentTime;
+    RTC.getTime(CurrentTime);
 
-    Serial.println(temperature);
-    Serial.println("making POST request");
+    int unixTime = currentTime.getUnixTime();
+
     String contentType = "application/json";
-    String postData = "{\"sensor_id\": \"1\", \"reading\":" + String(temperature) + "}";
+    String postData = "{\"sensor_id\": \"1\", \"reading\":" + String(temperature) + "\"timestamp\":" + String(timestamp) + "}";
     client.post("/", contentType, postData);
 
     int statusCode = client.responseStatusCode();
